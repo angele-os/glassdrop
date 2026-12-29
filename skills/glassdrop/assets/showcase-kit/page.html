@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}" data-rang="0" data-fonds="{{FONDS}}" data-effets="{{EFFETS}}">
+<head>
+<meta charset="UTF-8">
+<!-- Politique de sécurité : tout est refusé par défaut, puis autorisé au cas par cas, et seulement depuis ce site. -->
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>{{T:pageTitre}}</title>
+<meta name="description" content="{{A:pageDescription}}">
+<script src="assets/js/boot.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="canonical" href="{{DOMAINE}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{DOMAINE}}">
+<meta property="og:site_name" content="{{SITE}}">
+<meta property="og:title" content="{{A:pageTitre}}">
+<meta property="og:description" content="{{A:pageDescription}}">
+<meta property="og:image" content="{{DOMAINE}}assets/img/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{A:pageTitre}}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{{SCHEMA}}
+</script>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+{{SCRIPTS}}
+</head>
+<body>
+<a class="evitement" href="#main" data-i18n="skipLink"></a>
+
+<header class="barre" id="barre">
+  <div class="capsule">
+    <div class="capsule-rang">
+      <a class="marque" href="#main">{{SITE}}</a>
+      <nav class="nav" data-i18n-aria="navMainAria">
+        <ul class="liens" id="liens" role="list">
+{{NAV_LISTE}}
+        </ul>
+      </nav>
+{{LANGUES}}
+      <button type="button" class="burger" id="burger" data-i18n-aria="navToggleAria" aria-expanded="false" aria-controls="tiroir"><span></span></button>
+    </div>
+    <nav class="tiroir" id="tiroir" data-i18n-aria="navMobileAria"><div>
+{{NAV_LIENS}}
+    </div></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Accueil : au défilement, on traverse la goutte de la lettre et on arrive dans la phrase de présentation -->
+<section class="entree" id="accueil" aria-labelledby="nom">
+  <h1 class="sr" id="nom">{{SITE}}</h1>
+  <div class="scene" id="scene">
+    <div class="scene-nom">
+      {{NOM}}
+      <div class="scene-bas" id="sceneBas">
+        <p class="metier" data-i18n="metier"></p>
+        <div class="actions">{{BOUTONS:accueil}}</div>
+      </div>
+    </div>
+    <div class="lentille" id="lentille"><p class="manifeste large" id="manifeste" data-i18n="manifeste"></p></div>
+  </div>
+</section>
+
+<div class="feuille" id="feuille">
+{{SI:MOMENT}}
+  <section class="moment large" id="moment" aria-labelledby="t-moment">
+    <h2 class="moment-phrase" id="t-moment"{{MOMENT_DATA}} data-i18n="phrase"></h2>
+    <p class="moment-texte" data-i18n="phraseTexte"></p>
+  </section>
+{{FIN:MOMENT}}
+{{SI:PC}}
+  <!-- Le PC : on tourne autour, il s'ouvre, son écran démarre, et on entre dedans pour arriver sur les cartes.
+       La toile est dessinée en 3D par pc3d.js ; les images en dessous prennent le relais si le navigateur ne sait pas faire. -->
+  <div class="passage" id="passage">
+    <div class="ecran" id="ecran">
+      <div class="machine" id="machine">
+        <i class="halo" id="halo"></i>
+        <p class="machine-titre" id="machineTitre" data-i18n="pcTitre"></p>
+        <canvas class="pc3d" id="pc3d" role="img" data-i18n-aria="pcAlt" data-ecran="{{ECRAN}}" data-cartes="assets/captures/pc-lumiere.webp assets/captures/pc-demarrage.webp"></canvas>
+        <div class="pc" id="pc">
+          <img class="pc-socle" src="assets/captures/pc-socle.webp" width="2160" height="864" loading="lazy" decoding="async" data-i18n-alt="pcAlt">
+          <i class="pc-ombre" id="pcOmbre"></i><i class="pc-lueur" id="pcLueur"></i>
+          <div class="capot" id="capot" aria-hidden="true">
+            {{TRANCHE}}
+            <div class="face dehors"><img src="assets/captures/pc-capot.webp" width="1152" height="750" loading="lazy" decoding="async" alt=""><i class="ombre"></i></div>
+            <div class="face dedans"><img src="assets/captures/pc-interieur.webp" width="1229" height="800" loading="lazy" decoding="async" alt=""><div class="dalle" id="dalle"><img class="dalle-image" src="assets/captures/pc-demarrage.webp" width="1024" height="578" loading="lazy" decoding="async" alt=""><i class="dalle-reflet"></i></div><i class="ombre"></i></div>
+          </div>
+        </div>
+      </div>
+{{FIN:PC}}
+      <div class="page" id="page"><section class="selection" id="selection" aria-labelledby="t-selection">
+        <div class="large"><h2 class="titre" id="t-selection"><span data-i18n="navSelection"></span> <span class="titre-suite" data-i18n="selectionSuite"></span></h2></div>
+        <div class="carrousel" id="carrousel" role="region" data-i18n-aria="navSelection">
+          <ul class="piste" id="piste" role="list">
+{{CARTES}}
+          </ul>
+          <div class="commandes">
+            <div class="reglette verre">
+              <button type="button" class="fleche" id="carPrec" data-i18n-aria="carPrec">{{IC:gauche}}</button>
+              <div class="points" id="points" aria-hidden="true">{{POINTS}}</div>
+              <button type="button" class="fleche" id="carSuiv" data-i18n-aria="carSuiv">{{IC:suivant}}</button>
+            </div>
+            <button type="button" class="lecture verre" id="lecture" data-i18n-aria="carPause"><span class="lecture-ic" aria-hidden="true"><i></i><i></i></span></button>
+          </div>
+        </div>
+      </section></div>
+{{SI:PC}}
+    </div>
+  </div>
+{{FIN:PC}}
+{{SI:REPERES}}
+  <section class="reperes large" id="reperes" aria-labelledby="t-reperes">
+    <h2 class="titre" id="t-reperes"><span data-i18n="navReperes"></span> <span class="titre-suite" data-i18n="reperesSuite"></span></h2>
+    <div class="colonnes">
+{{COLONNES}}
+    </div>
+  </section>
+{{FIN:REPERES}}
+{{SI:PARCOURS}}
+  <section class="parcours large" id="parcours" aria-labelledby="t-parcours">
+    <h2 class="titre" id="t-parcours"><span data-i18n="navParcours"></span> <span class="titre-suite" data-i18n="parcoursSuite"></span></h2>
+    <ol class="etapes" role="list">
+{{ETAPES}}
+    </ol>
+  </section>
+{{FIN:PARCOURS}}
+</div>
+
+<section class="contact" id="contact" aria-labelledby="t-contact">
+  <div class="contact-int large" id="contactInt">
+    <h2 class="contact-titre" id="t-contact" data-i18n="contactTitre"></h2>
+    <p class="contact-texte" data-i18n="contactTexte"></p>
+{{COURRIEL}}
+    <div class="actions">{{BOUTONS:contact}}</div>
+    <footer class="pied">
+      <ul class="ailleurs" role="list">
+{{LIENS}}
+      </ul>
+      <p data-i18n="pied"></p>
+    </footer>
+  </div>
+</section>
+</main>
+
+<dialog class="fiche" id="fiche" aria-labelledby="ficheTitre">
+  <div class="fiche-panneau" id="fichePanneau">
+    <button type="button" class="fermer verre" data-fermer data-i18n-aria="ficheFermer">{{IC:croix}}</button>
+    <div class="fiche-visuel" id="ficheVisuel"></div>
+    <div class="fiche-corps">
+      <div class="fiche-tete"><p class="fiche-nature" id="ficheNature"></p><h2 class="fiche-titre" id="ficheTitre"></h2></div>
+      <div class="fiche-texte" id="ficheTexte"></div>
+    </div>
+  </div>
+</dialog>
+{{SI:MENTIONS}}
+<dialog class="fiche fiche-simple" id="mentions" aria-labelledby="t-mentions">
+  <div class="fiche-panneau">
+    <button type="button" class="fermer verre" data-fermer data-i18n-aria="ficheFermer">{{IC:croix}}</button>
+    <div class="mentions-corps">
+      <h2 class="fiche-titre" id="t-mentions" data-i18n="mentionsTitre"></h2>
+{{MENTIONS}}
+    </div>
+  </div>
+</dialog>
+{{FIN:MENTIONS}}
+<p class="sr" id="annonce" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,4 @@
+.gd-surface { position: relative; isolation: isolate; }
+.gd-surface__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+/* without WebGL2: a calm gradient instead */
+.gd-surface--flat { background: radial-gradient(120% 90% at 20% 10%, #123d4e, #04131f 70%); }

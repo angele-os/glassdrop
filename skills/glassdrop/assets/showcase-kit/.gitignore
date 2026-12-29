@@ -1,0 +1,9 @@
+# le site construit et les contrôles se refont ; la liste des mots interdits reste sur la machine
+public/
+public-refuse/
+verif/
+Apercu_a_ouvrir.html
+interdits.txt
+__pycache__/
+.DS_Store
+construits.json

@@ -1,0 +1,8 @@
+/* class="gd-segments" written in the HTML gives the same control before the script arrives, and without it */
+.gd-segments { position: relative; display: inline-flex; isolation: isolate; border: 0; padding: 0; margin: 0; }
+.gd-segments__thumb { position: absolute; left: 0; top: 0; height: 100%; z-index: -1; border-radius: inherit; background: var(--gd-thumb, #fff); }
+.gd-segments label { position: relative; cursor: pointer; user-select: none; }
+.gd-segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.gd-segments label:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: 2px; border-radius: inherit; }
+.gd-segments:not(.is-live) label:has(:checked) { border-radius: inherit; background: var(--gd-thumb, #fff); }
+@media (forced-colors: active) { .gd-segments__thumb, .gd-segments:not(.is-live) label:has(:checked) { background: Highlight; } .gd-segments label:has(:checked) { color: HighlightText; } }

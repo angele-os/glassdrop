@@ -1,0 +1,10 @@
+.gd-press { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; overflow: clip; transition: width 0.36s cubic-bezier(0.22, 1, 0.3, 1); }
+.gd-press__icon { flex: none; width: 0; height: 1.25em; margin: 0; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: width 0.3s, margin 0.3s, opacity 0.2s; }
+.gd-press:not([data-state="idle"])[data-state] .gd-press__icon { width: 1.25em; margin-inline: -0.15em 0.45em; opacity: 1; }
+.gd-press__icon path { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.05; }
+.gd-press[data-state="busy"] .gd-press__ring { stroke-dasharray: 0.28 0.72; stroke-dashoffset: 0; transform-origin: 12px 12px; animation: gd-turn 0.8s linear infinite; }
+.gd-press[data-state="done"] :is(.gd-press__ring, .gd-press__tick), .gd-press[data-state="failed"] :is(.gd-press__ring, .gd-press__cross) { stroke-dashoffset: 0; transition: stroke-dashoffset 0.4s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.gd-press[data-state="done"] .gd-press__tick, .gd-press[data-state="failed"] .gd-press__cross { transition-delay: 0.16s; }
+.gd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes gd-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .gd-press, .gd-press * { transition-duration: 0.01s !important; } .gd-press[data-state="busy"] .gd-press__ring { animation-duration: 3s; } }

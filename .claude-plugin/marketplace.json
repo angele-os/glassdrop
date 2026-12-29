@@ -1,0 +1,15 @@
+{
+  "name": "angele-os",
+  "description": "Skills for Claude made by angele-os",
+  "owner": {
+    "name": "angele-os"
+  },
+  "plugins": [
+    {
+      "name": "glassdrop",
+      "source": "./",
+      "description": "Calm, memorable web pages with real glass, light and motion: a complete site ready to fill in, and twelve pieces for an existing page. No dependency.",
+      "category": "design"
+    }
+  ]
+}

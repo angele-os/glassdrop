@@ -1,0 +1,29 @@
+name: Something does not work
+description: A recipe, a script, the kit or the demo
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: What is concerned?
+      placeholder: cloth, verify_web.py, demo/lamps.html...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can it be reproduced?
+      description: The shortest code possible. Remove names, addresses and keys.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser, system, device
+      placeholder: Safari 26, iPhone 15

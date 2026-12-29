@@ -1,0 +1,10 @@
+# Copié tel quel à la racine du site. Lu par Netlify et Cloudflare Pages ; ailleurs, recopier ces lignes dans la configuration du serveur.
+# frame-ancestors ne marche pas dans une balise <meta> : sans cet en-tête, un autre site peut afficher celui-ci dans un cadre et piéger les clics.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000

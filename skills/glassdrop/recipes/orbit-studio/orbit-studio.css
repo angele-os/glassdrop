@@ -1,0 +1,6 @@
+.gd-orbit { position: relative; isolation: isolate; }
+/* pan-y: a vertical swipe scrolls the page, a horizontal one turns the object */
+.gd-orbit__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; cursor: grab; touch-action: pan-y pinch-zoom; }
+.gd-orbit.is-dragging .gd-orbit__canvas { cursor: grabbing; }
+/* labels follow their part; give them a child to style, offset from this point */
+.gd-orbit [data-gd-part] { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }

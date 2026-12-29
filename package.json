@@ -1,0 +1,20 @@
+{
+  "name": "glassdrop-tests",
+  "version": "1.0.0-rc.9",
+  "private": true,
+  "description": "Development tools only: the skill itself has no dependency.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:types && npm run test:tools && npm run test:browser",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:types": "tsc -p tests/types",
+    "test:kit": "node scripts/python.mjs -m unittest tests.test_security.Kit tests.test_files.KitFiles -v",
+    "test:tools": "node scripts/python.mjs -m unittest tests.test_tools tests.test_security.Scripts tests.test_security.Addresses tests.test_security.Server tests.test_files.Links tests.test_files.Junctions tests.test_files.Destination tests.test_files.AddRecipe tests.test_files.Quiet tests.test_files.Alphabet tests.test_files.Audit tests.test_files.Workflows -v",
+    "test:browser": "node scripts/python.mjs -m unittest tests.test_browser tests.test_security.Kit tests.test_security.Page tests.test_files.KitFiles tests.test_files.KitBrowser -v"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "typescript": "7.1.2"
+  }
+}

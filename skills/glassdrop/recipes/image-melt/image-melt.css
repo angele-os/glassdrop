@@ -1,0 +1,7 @@
+/* the pictures lie on top of one another; give the host a size or an aspect-ratio */
+.gd-melt { position: relative; overflow: clip; isolation: isolate; }
+.gd-melt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.gd-melt img.is-current { opacity: 1; }
+.gd-melt__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.gd-melt.is-moving .gd-melt__canvas { visibility: visible; }
+@media print { .gd-melt__canvas { display: none; } }

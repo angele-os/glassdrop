@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#04131f">
+<title>Surface · Glassdrop</title>
+<meta name="description" content="Three living pictures painted by fragment shaders you can read: light at the bottom of a pool, ink in still water, an aurora.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/shell.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/page-transitions/page-transitions.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/shader-surface/shader-surface.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/segmented-control/segmented-control.css">
+<link rel="stylesheet" href="assets/surface.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script type="module" blocking="render" src="assets/transitions.js"></script>
+<script type="module" src="assets/shell.js"></script>
+<script type="module" src="assets/surface.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="bar__home" href="../"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><clipPath id="glass"><circle cx="16" cy="16" r="10.6"/></clipPath><path d="M1.6 25.4 7 21.9M25 10.1l5.4-3.5" stroke-width="2.6" stroke-linecap="round"/><path clip-path="url(#glass)" d="M4 19.6 28 4" stroke-width="5.4"/><circle cx="16" cy="16" r="10.6" stroke-width="2.6"/></svg><span>Glassdrop</span></a>
+  <span class="bar__where">Surface</span>
+  <span class="bar__space"></span>
+  <a class="bar__link" href="lamps.html" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg><span class="sr">Previous: </span>Lamp</a>
+  <a class="bar__link" href="glass.html" rel="next"><span class="sr">Next: </span>Lens<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6"/></svg></a>
+  <button type="button" class="bar__button" data-notes>How it works</button>
+  <button type="button" class="bar__button" data-pause aria-pressed="false" aria-label="Pause motion"><svg class="bar__pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg><svg class="bar__play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.6v14.8L17 10z"/></svg></button>
+</header>
+<main id="main" class="wall" data-room="caustics">
+  <div class="wall__picture" id="picture" data-gd-hero><pre class="wall__code" id="code" tabindex="0" aria-label="Source of the shader" hidden></pre></div>
+  <div class="wall__label">
+    <div>
+      <h1 id="name">Pool</h1>
+      <p id="text" aria-live="polite">The bright net on the floor of a pool is sunlight, bent by the waves above it and piled up along the folds.</p>
+    </div>
+    <div class="wall__controls">
+      <fieldset class="rooms"><legend class="sr">Picture</legend><div class="rooms__row gd-segments" id="rooms">
+        <label><input type="radio" name="room" value="caustics" checked><span>Pool</span></label><label><input type="radio" name="room" value="ink"><span>Ink</span></label><label><input type="radio" name="room" value="aurora"><span>North</span></label></div></fieldset>
+      <button type="button" class="wall__read" id="read" aria-expanded="false" aria-controls="code">Read the shader</button>
+    </div>
+  </div>
+</main>
+<dialog class="notes" id="notes" aria-labelledby="notes-title">
+<div class="notes__top"><span>How it works</span><button type="button" class="notes__close" data-close aria-label="Close">&times;</button></div>
+<h2 id="notes-title">Surface</h2>
+<p>There is no picture and no video. A function is asked, for each pixel and sixty times a second, what colour it should be. The longest of the three is about thirty lines.</p>
+<dl>
+<div><dt>Recipe</dt><dd><code>shader-surface</code></dd></div>
+<div><dt>Building blocks</dt><dd>One noise function, repeated at five sizes, then bent, folded or stretched. The cells of the pool are distances to moving points.</dd></div>
+<div><dt>Cost</dt><dd>These pictures are soft, so they are computed at 60% of the screen resolution and enlarged. Off screen, nothing runs.</dd></div>
+<div><dt>Reduced motion</dt><dd>One still frame, chosen to look good.</dd></div>
+<div><dt>If WebGL2 is missing</dt><dd>A plain gradient takes the place of the picture.</dd></div>
+</dl>
+<pre><code>const pool = mount(host, {
+  preset: 'caustics',
+  colors: ['#04131f', '#0a3a4a', '#8fe9ff'],
+  resolution: 0.6
+});
+pool.setPreset('aurora');</code></pre>
+<nav class="notes__pages" aria-label="Other experiences"><a href="lamps.html">Lamp</a><a href="../">Home</a><a href="glass.html">Lens</a></nav>
+</dialog>
+</body>
+</html>

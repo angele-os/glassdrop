@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ded6cb">
+<title>Lamps · Glassdrop</title>
+<meta name="description" content="Five invented lamps to try in the dark. Switch one on and the room dims; open it and the photograph becomes a 3D view.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/shell.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/page-transitions/page-transitions.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/spring-carousel/spring-carousel.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/morph-sheet/morph-sheet.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/orbit-studio/orbit-studio.css">
+<link rel="stylesheet" href="assets/lamps.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script type="module" blocking="render" src="assets/transitions.js"></script>
+<script type="module" src="assets/shell.js"></script>
+<script type="module" src="assets/lamps.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="bar__home" href="../"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><clipPath id="glass"><circle cx="16" cy="16" r="10.6"/></clipPath><path d="M1.6 25.4 7 21.9M25 10.1l5.4-3.5" stroke-width="2.6" stroke-linecap="round"/><path clip-path="url(#glass)" d="M4 19.6 28 4" stroke-width="5.4"/><circle cx="16" cy="16" r="10.6" stroke-width="2.6"/></svg><span>Glassdrop</span></a>
+  <span class="bar__where">Lamps</span>
+  <span class="bar__space"></span>
+  <a class="bar__link" href="daylight.html" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg><span class="sr">Previous: </span>House</a>
+  <a class="bar__link" href="surface.html" rel="next"><span class="sr">Next: </span>Water<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6"/></svg></a>
+  <button type="button" class="bar__button" data-notes>How it works</button>
+  <button type="button" class="bar__button" data-pause aria-pressed="false" aria-label="Pause motion"><svg class="bar__pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg><svg class="bar__play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.6v14.8L17 10z"/></svg></button>
+</header>
+<main id="main" class="room" data-gd-hero>
+  <div class="room__head">
+    <h1>Switch one on</h1>
+    <p>The room goes dark, so that you can judge the light and not the photograph.</p>
+  </div>
+  <section class="shelf gd-carousel" id="shelf" role="region" aria-roledescription="carousel" aria-label="Lamps">
+    <ul class="shelf__track gd-carousel__track" data-gd-track role="list">
+      <li><article class="card" data-gd-card data-lamp="plumb">
+        <div class="card__picture"><img src="assets/lamps/plumb-off.webp" width="900" height="1125" alt="Plumb, switched off" class="off" loading="eager" draggable="false"><img src="assets/lamps/plumb-on.webp" width="900" height="1125" alt="" class="on" loading="eager" draggable="false"></div>
+        <div class="card__text"><h2>Plumb</h2><p class="card__price">€340</p><p class="card__line">A drop of opal glass, a second before it falls.</p>
+          <p class="card__more" data-size="Ø 22 cm, 28 cm high" data-made="Opal glass, brushed brass" data-light="800 lumens, 2700 K">Hangs from the ceiling. The cord is two metres long and you can shorten it by hand.</p></div>
+        <div class="card__buttons"><button type="button" class="switch" data-switch aria-pressed="false">Switch on</button><button type="button" class="look" data-gd-sheet="sheet">Look closer<span class="sr">: Plumb</span></button></div>
+      </article></li>
+      <li><article class="card" data-gd-card data-lamp="moraine">
+        <div class="card__picture"><img src="assets/lamps/moraine-off.webp" width="900" height="1125" alt="Moraine, switched off" class="off" loading="eager" draggable="false"><img src="assets/lamps/moraine-on.webp" width="900" height="1125" alt="" class="on" loading="eager" draggable="false"></div>
+        <div class="card__text"><h2>Moraine</h2><p class="card__price">€290</p><p class="card__line">Two stones and a moon.</p>
+          <p class="card__more" data-size="Ø 24 cm, 31 cm high" data-made="Sandblasted basalt, opal glass" data-light="600 lumens, 2700 K">The small stone is loose. It is there so that you have something to pick up while you think.</p></div>
+        <div class="card__buttons"><button type="button" class="switch" data-switch aria-pressed="false">Switch on</button><button type="button" class="look" data-gd-sheet="sheet">Look closer<span class="sr">: Moraine</span></button></div>
+      </article></li>
+      <li><article class="card" data-gd-card data-lamp="crane">
+        <div class="card__picture"><img src="assets/lamps/crane-off.webp" width="900" height="1125" alt="Crane, switched off" class="off" loading="eager" draggable="false"><img src="assets/lamps/crane-on.webp" width="900" height="1125" alt="" class="on" loading="eager" draggable="false"></div>
+        <div class="card__text"><h2>Crane</h2><p class="card__price">€260</p><p class="card__line">It reads over your shoulder.</p>
+          <p class="card__more" data-size="Reach 52 cm" data-made="Painted steel, brass" data-light="450 lumens, 3000 K">Both joints hold where you leave them, without a spring. The base weighs three kilos so that the arm can go far.</p></div>
+        <div class="card__buttons"><button type="button" class="switch" data-switch aria-pressed="false">Switch on</button><button type="button" class="look" data-gd-sheet="sheet">Look closer<span class="sr">: Crane</span></button></div>
+      </article></li>
+      <li><article class="card" data-gd-card data-lamp="reed">
+        <div class="card__picture"><img src="assets/lamps/reed-off.webp" width="900" height="1125" alt="Reed, switched off" class="off" loading="lazy" draggable="false"><img src="assets/lamps/reed-on.webp" width="900" height="1125" alt="" class="on" loading="lazy" draggable="false"></div>
+        <div class="card__text"><h2>Reed</h2><p class="card__price">€420</p><p class="card__line">A floor lamp that takes up no floor.</p>
+          <p class="card__more" data-size="160 cm high, foot Ø 30 cm" data-made="Linen, brass, white marble" data-light="900 lumens, 2700 K">The linen is sewn by hand on the ring, and comes off to be washed.</p></div>
+        <div class="card__buttons"><button type="button" class="switch" data-switch aria-pressed="false">Switch on</button><button type="button" class="look" data-gd-sheet="sheet">Look closer<span class="sr">: Reed</span></button></div>
+      </article></li>
+      <li><article class="card" data-gd-card data-lamp="hoop">
+        <div class="card__picture"><img src="assets/lamps/hoop-off.webp" width="900" height="1125" alt="Hoop, switched off" class="off" loading="lazy" draggable="false"><img src="assets/lamps/hoop-on.webp" width="900" height="1125" alt="" class="on" loading="lazy" draggable="false"></div>
+        <div class="card__text"><h2>Hoop</h2><p class="card__price">€380</p><p class="card__line">Light with nothing in the middle.</p>
+          <p class="card__more" data-size="Ø 34 cm" data-made="Opal glass, blackened oak" data-light="700 lumens, 2700 K">Put it in front of a wall, a plant or a window. It frames whatever is behind.</p></div>
+        <div class="card__buttons"><button type="button" class="switch" data-switch aria-pressed="false">Switch on</button><button type="button" class="look" data-gd-sheet="sheet">Look closer<span class="sr">: Hoop</span></button></div>
+      </article></li>
+    </ul>
+    <div class="shelf__buttons"><button type="button" data-gd-prev aria-label="Previous lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-gd-next aria-label="Next lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+  </section>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet__view" id="sheet-view"><img id="sheet-still" src="assets/lamps/plumb-off.webp" width="900" height="1125" alt=""></div>
+  <div class="sheet__text">
+    <h2 id="sheet-title">Plumb</h2>
+    <p class="sheet__line" id="sheet-line"></p>
+    <p id="sheet-more"></p>
+    <dl><div><dt>Size</dt><dd id="sheet-size"></dd></div><div><dt>Made of</dt><dd id="sheet-made"></dd></div><div><dt>Light</dt><dd id="sheet-light"></dd></div><div><dt>Price</dt><dd id="sheet-price"></dd></div></dl>
+    <button type="button" class="switch" id="sheet-switch" aria-pressed="false">Switch on</button>
+  </div>
+  <button type="button" class="sheet__close" data-gd-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+</dialog>
+<dialog class="notes" id="notes" aria-labelledby="notes-title">
+<div class="notes__top"><span>How it works</span><button type="button" class="notes__close" data-close aria-label="Close">&times;</button></div>
+<h2 id="notes-title">Lamps</h2>
+<p>The lamps do not exist. Their photographs come from the same renderer as the 3D view: five shapes turned on a virtual lathe, once by day and once lit, then saved as ordinary pictures.</p>
+<dl>
+<div><dt>Recipes</dt><dd><code>spring-carousel</code>, <code>morph-sheet</code> and <code>orbit-studio</code>, with the scene <code>lamps.js</code></dd></div>
+<div><dt>Why pictures first</dt><dd>Ten pictures weigh about 300 kB and show at once. The 3D view only loads when somebody asks for it, and is thrown away when they leave.</dd></div>
+<div><dt>The carousel</dt><dd>A list that scrolls natively. The spring is only there for the mouse and the two buttons.</dd></div>
+<div><dt>Reduced motion</dt><dd>Cards change place without the spring, and the sheet opens without travelling.</dd></div>
+<div><dt>If View Transitions are missing</dt><dd>The sheet is a normal dialog. Everything else is the same.</dd></div>
+</dl>
+<pre><code>carousel(section);
+sheet(document.body, {
+  trigger: '[data-gd-sheet]',
+  card: '[data-gd-card]'
+});</code></pre>
+<nav class="notes__pages" aria-label="Other experiences"><a href="daylight.html">House</a><a href="../">Home</a><a href="surface.html">Water</a></nav>
+</dialog>
+</body>
+</html>

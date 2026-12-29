@@ -1,0 +1,1 @@
+Mettre ici les fichiers à télécharger depuis le site (un PDF public, par exemple), puis donner leur nom comme cible d'un bouton.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../demo/assets/brand/favicon.svg" type="image/svg+xml">
+<title>Recipe harness</title>
+<link rel="stylesheet" href="harness.css">
+<script type="module" src="harness.js"></script>
+</head>
+<body>
+<main>
+<!-- one fixture per recipe: the smallest HTML its RECIPE.md asks for -->
+<section data-fixture="liquid-lens"><h2 class="big">Clear <em>water</em></h2></section>
+<section data-fixture="text-reveal"><p class="big">Type is the <em>cheapest</em> special effect on the web.</p></section>
+<section data-fixture="shader-surface"><p>Words over the surface</p></section>
+<section data-fixture="image-melt"><img src="../../demo/assets/daylight/day.webp" alt="Day" width="1600" height="900"><img src="../../demo/assets/daylight/night.webp" alt="Night" width="1600" height="900"></section>
+<section data-fixture="orbit-studio"><img src="../../demo/assets/lamps/plumb-off.webp" alt="A lamp" width="900" height="1125"></section>
+<section data-fixture="scroll-stage" class="tall"><div class="gd-scroll__pin"><p>Scene</p></div><div class="gd-scroll__steps"><article data-gd-step><p>One</p></article><article data-gd-step><p>Two</p></article><article data-gd-step><p>Three</p></article></div></section>
+<section data-fixture="scene-story" class="tall"><div class="gd-scroll__pin" data-gd-pin><p>Scene</p></div><div class="gd-scroll__steps"><article data-gd-step><p>Morning</p></article><article data-gd-step><p>Night</p></article></div></section>
+<section data-fixture="spring-carousel"><ul data-gd-track role="list"><li><p>One</p></li><li><p>Two</p></li><li><p>Three</p></li><li><p>Four</p></li></ul><button type="button" data-gd-prev>Previous</button><button type="button" data-gd-next>Next</button></section>
+<section data-fixture="morph-sheet"><article data-gd-card><h2>Card</h2><button type="button" data-gd-sheet="harness-sheet">Look closer</button></article></section>
+<section data-fixture="press-button"><button type="button" data-busy="Sending" data-done="Sent" data-failed="Not sent"><span data-gd-label>Send</span></button></section>
+<section data-fixture="segmented-control"><fieldset><legend>Period</legend><label><input type="radio" name="p" value="day" checked><span>Day</span></label><label><input type="radio" name="p" value="week"><span>Week</span></label><label><input type="radio" name="p" value="month"><span>Month</span></label></fieldset></section>
+<section data-fixture="page-transitions"><a href="harness.html" data-gd-share>Here</a></section>
+</main>
+<dialog id="harness-sheet" aria-label="Details"><p>Details</p><button type="button" data-gd-close>Close</button></dialog>
+</body>
+</html>

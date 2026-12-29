@@ -1,0 +1,8 @@
+/* the pinned layer fills the screen while the steps scroll over it */
+.gd-scroll { display: grid; }
+.gd-scroll > * { grid-area: 1 / 1; min-width: 0; }
+.gd-scroll__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; align-self: start; }
+.gd-scroll__steps { position: relative; z-index: 1; pointer-events: none; }
+.gd-scroll__steps > * { min-height: 130vh; min-height: 130svh; display: grid; align-items: center; }
+.gd-scroll__steps > :first-child, .gd-scroll__steps > :last-child { min-height: 100vh; min-height: 100svh; }
+.gd-scroll__steps > * > * { pointer-events: auto; }

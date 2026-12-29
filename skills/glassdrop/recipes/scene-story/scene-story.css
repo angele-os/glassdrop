@@ -1,0 +1,2 @@
+/* use it together with scroll-stage.css */
+.gd-story__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

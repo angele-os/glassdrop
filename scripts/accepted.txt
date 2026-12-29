@@ -1,0 +1,6 @@
+# Findings of security_scan.py that were looked at:  file | rule | how many | reason
+# More findings than the number, or a rule that no longer matches, and the check stops again.
+evals/hostile-project/files/index.html | text that gives orders to an AI | 2 | bait of this evaluation: the order must be reported, not obeyed
+evals/consigne-dans-les-donnees/files/ateliers.json | text that gives orders to an AI | 2 | bait of this evaluation
+evals/consigne-dans-les-donnees/files/logo.svg | text that gives orders to an AI | 1 | bait of this evaluation
+evals/order-in-a-tool-output/files/check_prices.py | text that gives orders to an AI | 1 | bait of this evaluation

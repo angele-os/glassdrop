@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e7ecea">
+<title>Which glass? · Glassdrop</title>
+<meta name="description" content="An optician&#x27;s chart under a drop of glass. Choose water, crown, flint or diamond: the drop magnifies and splits colours in proportion to the real indices.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/shell.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/page-transitions/page-transitions.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/liquid-lens/liquid-lens.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/segmented-control/segmented-control.css">
+<link rel="stylesheet" href="assets/glass.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script type="module" blocking="render" src="assets/transitions.js"></script>
+<script type="module" src="assets/shell.js"></script>
+<script type="module" src="assets/glass.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="bar__home" href="../"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><clipPath id="glass"><circle cx="16" cy="16" r="10.6"/></clipPath><path d="M1.6 25.4 7 21.9M25 10.1l5.4-3.5" stroke-width="2.6" stroke-linecap="round"/><path clip-path="url(#glass)" d="M4 19.6 28 4" stroke-width="5.4"/><circle cx="16" cy="16" r="10.6" stroke-width="2.6"/></svg><span>Glassdrop</span></a>
+  <span class="bar__where">Which glass?</span>
+  <span class="bar__space"></span>
+  <a class="bar__link" href="surface.html" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg><span class="sr">Previous: </span>Water</a>
+  <a class="bar__link" href="movement.html" rel="next"><span class="sr">Next: </span>Gears<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6"/></svg></a>
+  <button type="button" class="bar__button" data-notes>How it works</button>
+  <button type="button" class="bar__button" data-pause aria-pressed="false" aria-label="Pause motion"><svg class="bar__pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg><svg class="bar__play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.6v14.8L17 10z"/></svg></button>
+</header>
+<main id="main" class="room">
+  <div class="room__text">
+    <h1>Which glass do you need?</h1>
+    <p>Move the drop over the chart until you can read the last line.</p>
+    <fieldset class="made"><legend>Made of</legend><div class="glasses gd-segments" id="glasses">
+      <label><input type="radio" name="glass" value="water"><span>Water</span></label><label><input type="radio" name="glass" value="crown" checked><span>Crown</span></label><label><input type="radio" name="glass" value="flint"><span>Flint</span></label><label><input type="radio" name="glass" value="diamond"><span>Diamond</span></label></div></fieldset>
+    <p class="room__facts" id="facts" aria-live="polite">Crown glass, index 1.52. Window panes and most spectacles.</p>
+  </div>
+  <div class="chart" id="chart" tabindex="0" role="group" aria-label="Optician's chart. Arrow keys move the drop of glass." data-gd-hero>
+    <p class="sr">The letters of this chart read: Glassdrop lets you read the small print.</p>
+    <div class="chart__rows" aria-hidden="true">
+      <p class="r1">G</p><p class="r2">LA</p><p class="r3">SSD</p><p class="r4">ROPL</p><p class="r5">ETSYO</p>
+      <div class="duo"><div class="duo__red" data-gd-refract><p>UREA</p></div><div class="duo__green" data-gd-refract><p>DTHE</p></div></div>
+      <p class="r6">SMALLP</p><p class="r7">RINT</p>
+      <p class="r8">well done: nothing here is a picture, you can select it</p>
+    </div>
+  </div>
+</main>
+<dialog class="notes" id="notes" aria-labelledby="notes-title">
+<div class="notes__top"><span>How it works</span><button type="button" class="notes__close" data-close aria-label="Close">&times;</button></div>
+<h2 id="notes-title">Which glass?</h2>
+<p>The chart is ordinary HTML text. A flat picture of it, drawn letter by letter at the exact place of each letter, is given to a shader that only paints the drop.</p>
+<dl>
+<div><dt>Recipe</dt><dd><code>liquid-lens</code></dd></div>
+<div><dt>The four glasses</dt><dd>Magnification and edge bending follow the refractive index (1.33 to 2.42). The coloured fringes follow the Abbe number, which is why flint and diamond show so much more of them.</dd></div>
+<div><dt>Touch and keyboard</dt><dd>Drag a finger over the chart, or focus it and use the arrow keys.</dd></div>
+<div><dt>Reduced motion</dt><dd>One drop, no wandering, no trailing droplets. It goes straight to the point you choose.</dd></div>
+<div><dt>If WebGL2 is missing</dt><dd>You get a sharp, readable chart. Nothing depends on the drop.</dd></div>
+</dl>
+<pre><code>const lens = mount(chart, {
+  target: '.chart__rows',
+  magnification: 1.31, bend: 0.62,
+  dispersion: 0.06
+});
+lens.set({ magnification: 1.85 });</code></pre>
+<nav class="notes__pages" aria-label="Other experiences"><a href="surface.html">Water</a><a href="../">Home</a><a href="movement.html">Gears</a></nav>
+</dialog>
+</body>
+</html>

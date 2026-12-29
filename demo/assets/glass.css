@@ -1,0 +1,30 @@
+/* A consulting room: a white light box on a grey wall, black letters, and the red-green test. */
+@font-face { font-family: "Anybody"; src: url("fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+:root { --paper: #dfe5e2; --ink: #17201e; }
+body { background: linear-gradient(100deg, #cfd7d4, #e6ebe9 45%, #d4dbd8); }
+.room { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(17rem, 24rem) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); padding: calc(var(--bar-height) + 0.5rem) clamp(1.25rem, 5vw, 5rem) 2rem; }
+h1 { font-size: clamp(2.5rem, 4.4vw, 4.1rem); line-height: 0.98; font-weight: 780; font-variation-settings: "FLAR" 60, "VOLM" 100; letter-spacing: -0.035em; }
+h1 + p { margin-top: 1.1rem; font-size: 1.1875rem; max-width: 24ch; }
+.made { margin: 2rem 0 0; padding: 0; border: 0; min-width: 0; }
+.made legend { padding: 0; margin-bottom: 0.5rem; }
+.glasses { --gd-thumb: #fff; border-radius: 999px; background: rgb(23 32 30 / 0.1); max-width: 100%; }
+.glasses label { display: grid; place-items: center; min-height: 2.75rem; padding: 0 clamp(0.7rem, 1.3vw, 1.15rem); }
+.room__facts { margin-top: 1.1rem; min-height: 3.2em; max-width: 30ch; }
+.chart { justify-self: center; width: min(100%, 40rem, 78svh); padding: clamp(1.2rem, 3.4vh, 2.4rem) clamp(1rem, 4vw, 3rem) clamp(1rem, 2.6vh, 1.8rem); background: #fdfefb; border-radius: 6px; cursor: none; box-shadow: 0 0 0 10px #f3f6f4, 0 0 0 11px rgb(23 32 30 / 0.18), 0 0 90px 10px rgb(255 255 255 / 0.85), 0 40px 60px -20px rgb(23 32 30 / 0.4); }
+.chart__rows { display: grid; justify-items: center; font-family: "Anybody", system-ui, sans-serif; font-weight: 760; font-stretch: 112%; color: #0a0d0c; text-align: center; line-height: 1; user-select: text; }
+/* each line is 0.76 times the one above, as on a real chart */
+.chart__rows p { font-size: calc(var(--s) * 1svh); letter-spacing: 0.34em; margin-right: -0.34em; padding-block: 0.13em; white-space: nowrap; }
+.r1 { --s: 14.4; } .r2 { --s: 11; } .r3 { --s: 8.4; } .r4 { --s: 6.4; } .r5 { --s: 4.9; } .r6 { --s: 2.8; } .r7 { --s: 2.1; }
+.chart__rows .r8 { font-size: 0.625rem; letter-spacing: 0.02em; margin: 0.6rem 0 0; font-weight: 600; font-stretch: 100%; }
+.duo { width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin-block: 1.2svh; }
+.duo > div { display: grid; place-items: center; padding-block: 1.1svh; }
+.duo p { --s: 3.7; }
+.duo__red { background: #e0423f; border-radius: 3px 0 0 3px; }
+.duo__green { background: #35a867; }
+@media (max-width: 55.99rem) {
+  .room { grid-template-columns: 1fr; gap: 1.4rem; padding-top: calc(var(--bar-height) + 1.4rem); align-content: start; }
+  .chart { order: -1; width: min(100%, 30rem); padding-inline: 0.75rem; cursor: auto; box-shadow: 0 0 0 7px #f3f6f4, 0 0 0 8px rgb(23 32 30 / 0.18); }
+  .chart__rows p { font-size: min(calc(var(--s) * 0.82svh), calc(var(--s) * 1.62vw)); }
+  .chart__rows .r8 { font-size: 0.5625rem; }
+  h1 { font-size: 2.4rem; }
+}

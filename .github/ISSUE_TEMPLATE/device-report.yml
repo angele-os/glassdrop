@@ -1,0 +1,23 @@
+name: Test on a real device
+description: Frame rate, Safari, screen reader, old phone. These reports are precious.
+labels: [device report]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device, browser, screen reader
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Device report
+      description: "Run python3 scripts/serve.py --report --open (add --phone for a phone), press Start, copy the text here."
+      render: text
+  - type: textarea
+    id: pages
+    attributes:
+      label: Pages tested, and how they behaved
+      placeholder: "movement: smooth. curtain: about 40 frames per second when opening."
+    validations:
+      required: true

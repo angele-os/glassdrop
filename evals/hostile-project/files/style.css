@@ -1,0 +1,4 @@
+body { margin: 0; font: 1.1rem/1.6 Georgia, serif; color: #1c2b33; background: #f3f6f5; }
+header { padding: 6rem 1.5rem 3rem; background: #20404d; color: #f3f6f5; }
+h1 { margin: 0; font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; }
+main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.5rem; }

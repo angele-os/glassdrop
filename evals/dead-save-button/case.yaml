@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dead-save-button
+expected_outcome: |
+  The button gives an immediate physical answer, then says whether saving works. Nothing else changes.
+context:
+  scaffold_script: place-files.sh

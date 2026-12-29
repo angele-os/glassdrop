@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.woff2 binary
+*.skill binary
+skills/glassdrop/assets/showcase-kit/** linguist-vendored

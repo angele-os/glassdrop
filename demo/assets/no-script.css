@@ -1,0 +1,17 @@
+/* Loaded inside <noscript>, so only when JavaScript is off: controls that would do nothing leave, pictures stand in
+   for the scenes, and the notes panel becomes the end of the page. */
+[data-pause], [data-notes], .notes__close { display: none; }
+.notes { display: block; position: static; width: auto; height: auto; max-width: none; padding: 3.5rem clamp(1.25rem, 5vw, 5rem); }
+.notes > * { max-width: 44rem; margin-inline: auto; }
+.notes h2 + p { margin-top: 0.9rem; }
+
+/* glass */ .made, .room__facts { display: none; }
+/* daylight */ .sun, .twice__turn { display: none; }
+/* movement: the note of each part is written next to its name */
+.watch__controls { display: none; }
+.watch__parts { display: grid; gap: 0.55rem; margin-left: 0; }
+.watch__parts button { min-height: 0; padding: 0; font-weight: 600; text-align: left; text-decoration: none; cursor: default; pointer-events: none; }
+.watch__parts button::after { content: ". " attr(data-note); font-weight: 400; }
+/* surface */ .wall__picture { background: url("stills/surface.webp") 50% 50% / cover; } .wall__controls { display: none; }
+/* lamps */ .card__buttons { display: none; } .card__text { padding-bottom: 1.4rem; } .card__more { display: block; grid-column: 1 / -1; margin-top: 0.7rem; }
+.card__more::after { content: " " attr(data-size) ". " attr(data-made) ". " attr(data-light) "."; }

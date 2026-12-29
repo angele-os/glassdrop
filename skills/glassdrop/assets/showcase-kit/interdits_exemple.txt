@@ -1,0 +1,4 @@
+# Un mot ou une expression régulière par ligne. Renommer ce fichier en interdits.txt.
+# Exemples :
+# \bNomDuClient\b
+# rue des Lilas

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#a9c5e6">
+<title>Daylight · Glassdrop</title>
+<meta name="description" content="One day in a small house, told by scrolling: real sun positions, real shadows, a roof that lifts off and a pool that reflects the lit rooms.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/shell.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/page-transitions/page-transitions.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/scroll-stage/scroll-stage.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/scene-story/scene-story.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/image-melt/image-melt.css">
+<link rel="stylesheet" href="assets/daylight.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script type="module" blocking="render" src="assets/transitions.js"></script>
+<script type="module" src="assets/shell.js"></script>
+<script type="module" src="assets/daylight.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="bar__home" href="../"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><clipPath id="glass"><circle cx="16" cy="16" r="10.6"/></clipPath><path d="M1.6 25.4 7 21.9M25 10.1l5.4-3.5" stroke-width="2.6" stroke-linecap="round"/><path clip-path="url(#glass)" d="M4 19.6 28 4" stroke-width="5.4"/><circle cx="16" cy="16" r="10.6" stroke-width="2.6"/></svg><span>Glassdrop</span></a>
+  <span class="bar__where">Daylight</span>
+  <span class="bar__space"></span>
+  <a class="bar__link" href="movement.html" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg><span class="sr">Previous: </span>Gears</a>
+  <a class="bar__link" href="lamps.html" rel="next"><span class="sr">Next: </span>Lamp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6"/></svg></a>
+  <button type="button" class="bar__button" data-notes>How it works</button>
+  <button type="button" class="bar__button" data-pause aria-pressed="false" aria-label="Pause motion"><svg class="bar__pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg><svg class="bar__play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.6v14.8L17 10z"/></svg></button>
+</header>
+<main id="main">
+<section class="gd-scroll story" id="story" aria-labelledby="title">
+  <div class="gd-scroll__pin story__pin" data-gd-pin data-gd-hero>
+    <img class="story__still" src="assets/stills/daylight-dawn.webp" width="1400" height="1000" alt="An architect's model of a long, low house with a courtyard, trees and a pool, in the first light of the day.">
+    <div class="sun" aria-hidden="true">
+      <svg viewBox="0 0 240 96" fill="none"><path class="sun__path" id="sun-path"/><path class="sun__line" d="M0 66H240"/><circle class="sun__dot" id="sun-dot" r="7"/></svg>
+      <p><span id="clock">7:00</span> <span>21 June, 43.3° N</span></p>
+    </div>
+  </div>
+  <div class="gd-scroll__steps">
+    <article data-gd-step class="step"><div class="tag">
+      <p class="tag__time">7:00</p>
+      <h1 id="title">A house, from first light to last</h1>
+      <p>The sun comes up behind the courtyard and finds the east wall first. At this hour the shadows are longer than the garden.</p>
+    </div></article>
+    <article data-gd-step class="step step--right"><div class="tag">
+      <p class="tag__time">9:40</p>
+      <h2>A roof that knows the seasons</h2>
+      <p>The overhang is a metre and a half deep. In June it keeps the glass in the shade all day. In December the low sun slips under it and warms the floor.</p>
+    </div></article>
+    <article data-gd-step class="step"><div class="tag">
+      <p class="tag__time">13:00</p>
+      <h2>Take the roof off</h2>
+      <p>A bedroom, a long living room, a kitchen, and a courtyard where the roof is cut out for a tree. Eighty square metres and no corridor.</p>
+    </div></article>
+    <article data-gd-step class="step step--right"><div class="tag">
+      <p class="tag__time">19:30</p>
+      <h2>One wall crosses the house</h2>
+      <p>It starts in the garden, goes through the living room and comes out above the roof. The evening sun slides along it, and the pool takes the rest.</p>
+    </div></article>
+    <article data-gd-step class="step"><div class="tag">
+      <p class="tag__time">22:20</p>
+      <h2>Then the house lights the garden</h2>
+      <p>After dark the direction is reversed. The rooms become the lamp, and the water shows it twice.</p>
+    </div></article>
+  </div>
+</section>
+<section class="twice" aria-labelledby="twice-title">
+  <div class="twice__text"><h2 id="twice-title">The same window, five hours later</h2><p>Touch the picture anywhere: the evening spreads from your finger.</p>
+  <button type="button" class="twice__turn" id="turn">See it at night</button></div>
+  <div class="twice__view" id="twice"><img src="assets/daylight/day.webp" width="1600" height="900" alt="The house at half past five in the afternoon, sun on the long wall." loading="lazy"><img src="assets/daylight/night.webp" width="1600" height="900" alt="The same view at half past ten: the rooms are lit and the pool reflects them." loading="lazy"></div>
+</section>
+</main>
+<dialog class="notes" id="notes" aria-labelledby="notes-title">
+<div class="notes__top"><span>How it works</span><button type="button" class="notes__close" data-close aria-label="Close">&times;</button></div>
+<h2 id="notes-title">Daylight</h2>
+<p>The page is five ordinary blocks of text. Behind them, one 3D model is directed by the scroll: the hour, the camera and the height of the roof are keys, one per block.</p>
+<dl>
+<div><dt>Recipes</dt><dd><code>scene-story</code> on top of <code>scroll-stage</code>, with the scene <code>pavilion.js</code>; <code>image-melt</code> for the two pictures at the end</dd></div>
+<div><dt>The sun</dt><dd>Computed from the latitude, the day of the year and the hour. The shadows are the ones this house would cast on 21 June in the south of France.</dd></div>
+<div><dt>The scroll</dt><dd>Never taken over. Only the picture is smoothed; Page Down, the scroll bar and the browser's search work as usual.</dd></div>
+<div><dt>Reduced motion</dt><dd>No travelling: the picture changes once per block, like slides.</dd></div>
+<div><dt>If WebGL2 is missing</dt><dd>The five blocks read as an article over a still picture.</dd></div>
+</dl>
+<pre><code>mount(story, {
+  model: createPavilion(),
+  keys: [
+    { hour: 7, open: 0, yaw: 0.9, ... },
+    { hour: 13, open: 1, yaw: 0.2, ... },
+    { hour: 22.3, open: 0, yaw: -0.2, ... }
+  ]
+});</code></pre>
+<nav class="notes__pages" aria-label="Other experiences"><a href="movement.html">Gears</a><a href="../">Home</a><a href="lamps.html">Lamp</a></nav>
+</dialog>
+</body>
+</html>

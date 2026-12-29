@@ -1,0 +1,39 @@
+# private words used by the checks: never publish this list
+interdits.txt
+private-words.txt
+*.private.*
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# results of the scripts
+dist/
+_site/
+checks/
+verif/
+public/
+evals/results/
+
+# tools
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# computers and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.bak
+*.orig
+*.log

@@ -1,0 +1,54 @@
+/* A shop that closes its shutters when you ask: putty by day, aubergine once a lamp is lit. */
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+:root { --room: #ded6cb; --card: #ece6dd; --ink: #2a1f24; --paper: var(--room); --focus: #8a3b1c; --glow: 0; }
+:root:has(.card.is-on) { --room: #221820; --card: #2e222b; --ink: #f6e9da; --focus: #ffc98a; }
+html, body { background: var(--room); transition: background-color 0.9s, color 0.9s; }
+body { font-family: "Instrument Sans", system-ui, sans-serif; }
+.room { overflow-x: clip; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr; gap: clamp(1rem, 3vh, 2rem); padding: calc(var(--bar-height) + 1rem) 0 clamp(1rem, 3vh, 2rem); }
+.room__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 3rem; padding-inline: clamp(1.25rem, 5vw, 5rem); }
+h1 { font-size: clamp(3rem, 7.4vw, 7rem); line-height: 0.88; font-weight: 600; font-stretch: 75%; letter-spacing: -0.045em; word-spacing: 0.1em; }
+.room__head p { max-width: 25rem; font-size: 1.125rem; }
+.shelf { --gd-slide: min(23rem, 78vw, 47svh); --gd-gap: 1.25rem; position: relative; display: grid; align-content: center; gap: 1.1rem; min-width: 0; }
+.shelf__track { cursor: grab; }
+.card { position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 26px; background: var(--card); overflow: clip; transition: background-color 0.9s; }
+.card__picture { position: relative; aspect-ratio: 4 / 4.45; overflow: clip; }
+.card__picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: opacity 0.7s, filter 0.9s; user-select: none; }
+.card__picture .on { opacity: 0; }
+.card.is-on .on { opacity: 1; }
+.card.is-on .off { opacity: 0; }
+/* the halo in the air around the glass */
+.card::before { content: ""; position: absolute; inset: -20% -20% 10%; background: radial-gradient(closest-side, rgb(255 176 92 / 0.62), rgb(255 140 60 / 0.2) 45%, transparent 72%); opacity: 0; transition: opacity 0.9s; }
+.card.is-on::before { opacity: 1; }
+:root:has(.card.is-on) .card:not(.is-on) img { filter: brightness(0.3) saturate(0.7); }
+.card__text { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding: 1rem 1.3rem 0; }
+.card h2 { font-size: 1.75rem; line-height: 1.1; font-weight: 600; font-stretch: 82%; letter-spacing: -0.025em; }
+.card__price { font-size: 1.125rem; align-self: end; font-variant-numeric: tabular-nums; }
+.card__line { grid-column: 1 / -1; }
+.card__more { display: none; }
+.card__buttons { position: relative; display: flex; gap: 0.5rem; margin-top: auto; padding: 1rem 1.1rem 1.1rem; }
+.switch, .look { flex: 1; min-height: 2.9rem; padding: 0 1rem; border: 0; border-radius: 999px; font-weight: 600; cursor: pointer; background: var(--ink); color: var(--room); transition: background-color 0.4s, color 0.4s; white-space: nowrap; }
+.switch[aria-pressed="true"] { background: #ffc98a; color: #2a1f24; }
+.look { background: color-mix(in srgb, var(--ink) 11%, transparent); color: inherit; }
+.shelf__buttons { display: flex; justify-content: center; gap: 0.5rem; }
+.shelf__buttons button { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 11%, transparent); cursor: pointer; }
+.shelf__buttons svg, .sheet__close svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sheet { --gd-sheet-radius: 26px; width: min(66rem, calc(100vw - 2rem)); height: min(43rem, calc(100dvh - 2rem)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 26px; background: var(--card); color: var(--ink); overflow: clip auto; font-family: "Instrument Sans", system-ui, sans-serif; transition: background-color 0.9s, color 0.9s; }
+.sheet[open] { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.sheet::backdrop { background: rgb(24 14 20 / 0.55); }
+.sheet__view { position: relative; min-height: 20rem; background: radial-gradient(closest-side, rgb(255 176 92 / calc(var(--glow) * 0.5)), rgb(255 140 60 / calc(var(--glow) * 0.16)) 52%, transparent 78%); }
+.sheet__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sheet__view.gd-orbit img { visibility: hidden; }
+.sheet__text { align-self: center; padding: 2rem clamp(1.5rem, 4vw, 3.4rem) 2rem 1rem; }
+.sheet h2 { font-size: clamp(2.8rem, 5vw, 4.6rem); line-height: 0.95; font-weight: 600; font-stretch: 75%; letter-spacing: -0.045em; }
+.sheet__line { font-size: 1.3125rem; margin-top: 0.6rem; }
+#sheet-more { margin-top: 1rem; }
+.sheet dl { margin: 1.5rem 0 1.8rem; display: grid; gap: 0.45rem; }
+.sheet dl div { display: grid; grid-template-columns: 5.5rem 1fr; }
+.sheet dt { font-weight: 600; }
+.sheet dd { margin: 0; }
+.sheet .switch { min-width: 11rem; }
+.sheet__close { position: absolute; top: 1rem; right: 1rem; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 11%, transparent); color: inherit; cursor: pointer; }
+@media (max-width: 47.99rem) {
+  .sheet[open] { grid-template-columns: 1fr; grid-template-rows: 46svh auto; }
+  .sheet__text { padding: 0.5rem 1.5rem 2rem; }
+}

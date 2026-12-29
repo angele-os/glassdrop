@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#d5dbe0">
+<title>Movement · Glassdrop</title>
+<meta name="description" content="A hand-wound watch movement you can turn, take apart and slow down. Generated in the browser from its tooth counts, with no 3D file and no library.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/shell.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/page-transitions/page-transitions.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/orbit-studio/orbit-studio.css">
+<link rel="stylesheet" href="../skills/glassdrop/recipes/segmented-control/segmented-control.css">
+<link rel="stylesheet" href="assets/movement.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script type="module" blocking="render" src="assets/transitions.js"></script>
+<script type="module" src="assets/shell.js"></script>
+<script type="module" src="assets/movement.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="bar__home" href="../"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><clipPath id="glass"><circle cx="16" cy="16" r="10.6"/></clipPath><path d="M1.6 25.4 7 21.9M25 10.1l5.4-3.5" stroke-width="2.6" stroke-linecap="round"/><path clip-path="url(#glass)" d="M4 19.6 28 4" stroke-width="5.4"/><circle cx="16" cy="16" r="10.6" stroke-width="2.6"/></svg><span>Glassdrop</span></a>
+  <span class="bar__where">Movement</span>
+  <span class="bar__space"></span>
+  <a class="bar__link" href="glass.html" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg><span class="sr">Previous: </span>Lens</a>
+  <a class="bar__link" href="daylight.html" rel="next"><span class="sr">Next: </span>House<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6"/></svg></a>
+  <button type="button" class="bar__button" data-notes>How it works</button>
+  <button type="button" class="bar__button" data-pause aria-pressed="false" aria-label="Pause motion"><svg class="bar__pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/></svg><svg class="bar__play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.6v14.8L17 10z"/></svg></button>
+</header>
+<main id="main" class="watch">
+  <div class="watch__view" id="view" data-gd-hero>
+    <img class="watch__still" src="assets/stills/movement-cut.webp" width="900" height="724" alt="A hand-wound watch movement: striped bridges, blued screws, rubies and gilt wheels.">
+    <div class="watch__labels" aria-hidden="true">
+      <span data-gd-part="barrel" class="to-left"><i>Barrel</i></span><span data-gd-part="centre"><i>Centre wheel</i></span><span data-gd-part="fourth"><i>Fourth wheel</i></span>
+      <span data-gd-part="balance" class="to-left"><i>Balance</i></span><span data-gd-part="bridges"><i>Bridges</i></span><span data-gd-part="jewels"><i>Jewels</i></span><span data-gd-part="plate"><i>Main plate</i></span>
+    </div>
+  </div>
+
+  <div class="watch__text">
+    <h1>Five beats a second</h1>
+    <p class="watch__lead" id="note" aria-live="polite">Every wheel has its real number of teeth. The fourth wheel turns once a minute, the centre wheel once an hour. Point at a part, or pick one below.</p>
+    <ul class="watch__parts" id="parts" role="list">
+      <li><button type="button" data-part="barrel" data-note="80 teeth. The coiled spring inside pushes everything else. One turn takes eight hours.">Mainspring barrel</button></li>
+      <li><button type="button" data-part="centre" data-note="64 teeth, one turn an hour. It carries the minute hand.">Centre wheel</button></li>
+      <li><button type="button" data-part="third" data-note="60 teeth, eight turns an hour. It only passes the movement on, faster.">Third wheel</button></li>
+      <li><button type="button" data-part="fourth" data-note="70 teeth, one turn a minute. It can carry the seconds hand.">Fourth wheel</button></li>
+      <li><button type="button" data-part="escape" data-note="15 teeth, ten turns a minute, let go half a tooth at a time.">Escape wheel</button></li>
+      <li><button type="button" data-part="pallet" data-note="Two rubies catch and release the escape wheel. This is the tick you hear.">Pallet fork</button></li>
+      <li><button type="button" data-part="balance" data-note="The blue spring pulls the wheel back five times a second. That rhythm is the time.">Balance</button></li>
+      <li><button type="button" data-part="bridges" data-note="They hold the upper pivots. The stripes are brushed by the shader, line by line.">Bridges</button></li>
+      <li><button type="button" data-part="jewels" data-note="Synthetic ruby, because steel turning in steel wears out.">Jewels</button></li>
+      <li><button type="button" data-part="screws" data-note="Steel heated to about 300 °C turns this blue, and resists rust better.">Blued screws</button></li>
+      <li><button type="button" data-part="plate" data-note="The floor of the watch. The overlapping circles are called perlage.">Main plate</button></li>
+    </ul>
+  </div>
+
+  <div class="watch__controls">
+    <label class="watch__slider"><span>Take it apart</span><input type="range" id="open" min="0" max="100" value="0"></label>
+    <fieldset class="watch__speed gd-segments" id="speed"><legend class="sr">Speed</legend>
+      <label><input type="radio" name="speed" value="1" checked><span>Real time</span></label><label><input type="radio" name="speed" value="0.1"><span>Ten times slower</span></label></fieldset>
+    <div class="watch__turn"><button type="button" id="left" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" id="right" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+  </div>
+</main>
+<dialog class="notes" id="notes" aria-labelledby="notes-title">
+<div class="notes__top"><span>How it works</span><button type="button" class="notes__close" data-close aria-label="Close">&times;</button></div>
+<h2 id="notes-title">Movement</h2>
+<p>There is no model file. The page generates about 66,000 triangles from a list of tooth counts and centre distances, in less than a tenth of a second, then lights them like a product photograph.</p>
+<dl>
+<div><dt>Recipe</dt><dd><code>orbit-studio</code>, with the scene <code>watch-movement.js</code></dd></div>
+<div><dt>Drawing</dt><dd>WebGL2, one shader. Stripes, circular graining and brushed wheels are computed per pixel, so they stay sharp when you come closer.</dd></div>
+<div><dt>If WebGL2 is missing</dt><dd>A still picture stays in place, with the same list of parts.</dd></div>
+<div><dt>Reduced motion</dt><dd>The gears stop and the parts move at once, without travelling.</dd></div>
+<div><dt>Cost</dt><dd>Nothing is drawn off screen or in a hidden tab. On a slow device the resolution goes down before the frame rate does.</dd></div>
+</dl>
+<pre><code>const view = mount(host, {
+  model: createMovement(),
+  distance: 70, pitch: 0.72,
+  open: { distance: 128, target: [0, 13, 0] }
+});
+view.explode(1);
+view.focus('escape');</code></pre>
+<nav class="notes__pages" aria-label="Other experiences"><a href="glass.html">Lens</a><a href="../">Home</a><a href="daylight.html">House</a></nav>
+</dialog>
+</body>
+</html>

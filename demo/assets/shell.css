@@ -1,0 +1,63 @@
+/* What every page of the demo shares: a thin bar, the notes panel, focus and motion rules. */
+@font-face { font-family: "Commissioner"; src: url("fonts/commissioner.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --pane: #f1f5f3;        /* clear glass has a faint green tint */
+  --edge: #0c3b34;        /* and its cut edge is this green */
+  --mist: #d3e2dc;
+  --ink: var(--edge);     /* pages override ink and paper */
+  --paper: var(--pane);
+  --bar-height: 3.75rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); color: var(--ink); }
+body { margin: 0; font: 400 1.0625rem/1.55 "Commissioner", system-ui, sans-serif; min-height: 100vh; min-height: 100svh; }
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 90; padding: 0.7rem 1.1rem; background: var(--edge); color: #fff; border-radius: 8px; }
+.skip:focus { top: 1rem; }
+
+/* ---- bar ---- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--bar-height); display: flex; align-items: center; gap: 0.25rem; padding-inline: max(1.1rem, env(safe-area-inset-left)) max(0.7rem, env(safe-area-inset-right)); color: var(--bar-ink, var(--ink)); pointer-events: none; transition: color 0.4s, background-color 0.3s; }
+/* once the page has moved, content must not show through the bar */
+.is-scrolled .bar { background: var(--bar-paper, var(--paper)); }
+.bar > * { pointer-events: auto; }
+.bar__home { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; text-decoration: none; font-weight: 750; font-variation-settings: "FLAR" 60, "VOLM" 100; letter-spacing: -0.02em; font-size: 1.125rem; }
+.bar__home svg { width: 1.7rem; height: 1.7rem; stroke: currentColor; }
+.bar__where { margin-left: 0.9rem; font-size: 0.9375rem; }
+.bar__space { flex: 1; pointer-events: none; }
+.bar__link, .bar__button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 0.8rem; border: 0; border-radius: 999px; background: none; color: inherit; font-size: 0.9375rem; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.bar__link:hover, .bar__button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.bar__link svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar__link[rel="prev"] { padding-left: 0.5rem; }
+.bar__link[rel="next"] { padding-right: 0.5rem; }
+.bar__button svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.bar__button[data-pause] { width: 2.75rem; padding: 0; }
+.bar__play, .bar__button[aria-pressed="true"] .bar__pause { display: none; }
+.bar__button[aria-pressed="true"] .bar__play { display: block; }
+@media (max-width: 47.99rem) { .bar__where, .bar__link { display: none; } }
+
+/* ---- notes: how the page is made ---- */
+.notes { width: min(31rem, 100vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 1.4rem 1.7rem 3rem; border: 0; background: var(--pane); color: var(--edge); overflow: auto; overscroll-behavior: contain; font-family: "Commissioner", system-ui, sans-serif; }
+.notes::backdrop { background: rgb(6 26 23 / 0.45); }
+.notes__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.6rem; }
+.notes h2 { font-size: 2rem; line-height: 1.05; font-weight: 780; font-variation-settings: "FLAR" 60, "VOLM" 100; letter-spacing: -0.03em; }
+.notes p { margin-top: 0.9rem; }
+.notes dl { margin: 1.7rem 0 0; display: grid; gap: 1.05rem; }
+.notes dt { font-weight: 700; }
+.notes dd { margin: 0.15rem 0 0; }
+.notes pre { margin: 1.7rem 0 0; padding: 1.05rem 1.15rem; border-radius: 10px; background: var(--edge); color: #e9f4f0; font: 400 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow: auto; tab-size: 2; }
+.notes code { font: 0.92em ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.notes__pages { margin-top: 2rem; display: flex; justify-content: space-between; gap: 1rem; }
+.notes__pages a { padding-block: 0.6rem; font-weight: 650; }
+.notes__close { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--mist); color: inherit; cursor: pointer; font-size: 1.35rem; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .notes[open] { animation: notes-in 0.38s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  @keyframes notes-in { from { transform: translateX(3.5rem); opacity: 0; } }
+}
+@media print { .bar { position: static; } }

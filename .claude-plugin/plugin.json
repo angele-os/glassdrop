@@ -1,0 +1,13 @@
+{
+  "name": "glassdrop",
+  "version": "1.0.0-rc.9",
+  "description": "Calm, memorable web pages with real glass, light and motion: a complete site ready to fill in, and twelve pieces for an existing page. No dependency.",
+  "author": {
+    "name": "angele-os",
+    "url": "https://github.com/angele-os"
+  },
+  "homepage": "https://github.com/angele-os/glassdrop",
+  "repository": "https://github.com/angele-os/glassdrop",
+  "license": "MIT",
+  "keywords": ["web-design", "frontend", "motion-design", "webgl", "3d-web", "creative-coding"]
+}

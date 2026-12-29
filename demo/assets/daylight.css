@@ -1,0 +1,42 @@
+/* An architect's model on a table: the text is typed on small cards, like the labels of a competition board. */
+@font-face { font-family: "Familjen Grotesk"; src: url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --sky: #8ba7d4; --haze: #f5d8bd; --paper: #a9c5e6; --ink: #1b2029; --bar-ink: #1b2029; --bar-paper: transparent; }
+.is-night { --bar-ink: #eef2fb; }
+.is-paper { --bar-ink: #1b2029; --bar-paper: #fbfaf7; }
+body { font-family: "Familjen Grotesk", system-ui, sans-serif; font-size: 1.125rem; }
+.story { background: var(--sky); }
+.story__pin { background: linear-gradient(var(--sky), var(--haze) 88%); }
+.story__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gd-story__canvas ~ .story__still { display: none; }
+.step { padding: calc(var(--bar-height) + 1rem) clamp(1.25rem, 5vw, 5rem) 3rem; }
+.step--right { justify-items: end; }
+.tag { width: min(23rem, 100%); padding: 1.5rem 1.6rem 1.7rem; background: #fbfaf7; color: #1b2029; box-shadow: 0 1px 0 #fff inset, 0 18px 40px -14px rgb(20 24 34 / 0.42), 0 2px 4px rgb(20 24 34 / 0.16); }
+.tag h1, .tag h2 { font-size: clamp(1.75rem, 2.6vw, 2.3rem); line-height: 1.04; font-weight: 650; letter-spacing: -0.03em; }
+.tag__time { font-size: 1rem; font-variant-numeric: tabular-nums; margin-bottom: 0.9rem; padding-bottom: 0.55rem; border-bottom: 1px solid rgb(27 32 41 / 0.28); }
+.tag h1 + p, .tag h2 + p { margin-top: 0.85rem; }
+.sun { position: absolute; right: clamp(1.25rem, 5vw, 5rem); bottom: clamp(1.25rem, 4vh, 2.5rem); width: 17rem; padding: 0.9rem 1.1rem 0.7rem; background: #fbfaf7; color: #1b2029; box-shadow: 0 14px 30px -14px rgb(20 24 34 / 0.42), 0 2px 4px rgb(20 24 34 / 0.16); }
+.sun svg { width: 100%; overflow: visible; }
+.sun__path { stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 1 5; stroke-linecap: round; }
+.sun__line { stroke: currentColor; stroke-width: 1.2; }
+.sun__dot { fill: var(--disc, #ffd27a); stroke: currentColor; stroke-width: 1.4; }
+.sun p { display: flex; justify-content: space-between; margin-top: 0.35rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.twice { background: #fbfaf7; color: #1b2029; padding: clamp(4rem, 12vh, 8rem) clamp(1.25rem, 5vw, 5rem) clamp(3rem, 8vh, 6rem); }
+.twice__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.6rem 2rem; margin-bottom: 1.8rem; }
+.twice h2 { font-size: clamp(2rem, 4.6vw, 4.2rem); line-height: 1; font-weight: 650; letter-spacing: -0.035em; }
+.twice p { grid-row: 2; }
+.twice__turn { grid-area: 1 / 2 / 3 / 3; min-height: 3rem; min-width: 11rem; padding: 0 1.5rem; border: 0; border-radius: 999px; background: #1b2029; color: #fff; font-weight: 600; cursor: pointer; }
+.twice__view { aspect-ratio: 16 / 9; max-height: 84svh; width: 100%; cursor: pointer; }
+.twice__view:not(.gd-melt) { display: grid; aspect-ratio: auto; max-height: none; gap: 1rem; }
+.twice__view:not(.gd-melt) img { width: 100%; height: auto; }
+@media (max-width: 55.99rem) {
+  .twice__text { grid-template-columns: 1fr; }
+  .twice__turn { grid-area: auto; justify-self: start; }
+  .twice__view { aspect-ratio: 4 / 3; }
+  /* the card sits at the bottom of the screen when its step is centred: middle steps are 30% taller than the screen */
+  .step { align-items: end; padding: 0 1rem calc(15svh + 1.25rem); }
+  .step:first-child, .step:last-child { padding-bottom: 1.25rem; }
+  .step--right { justify-items: stretch; }
+  .tag { width: 100%; padding: 1.15rem 1.2rem 1.25rem; font-size: 1.0625rem; }
+  .sun { top: calc(var(--bar-height) + 0.25rem); bottom: auto; left: 1rem; right: auto; width: 9.5rem; padding: 0.6rem 0.8rem 0.45rem; }
+  .sun p span + span { display: none; }
+}

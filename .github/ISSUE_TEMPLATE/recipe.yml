@@ -1,0 +1,16 @@
+name: Idea for a recipe
+description: Something the twelve pieces cannot do
+labels: [recipe]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Which need does it answer, that no recipe answers?
+    validations:
+      required: true
+  - type: textarea
+    id: without
+    attributes:
+      label: What does the page look like without it (no script, reduced motion)?
+    validations:
+      required: true

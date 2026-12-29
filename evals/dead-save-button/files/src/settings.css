@@ -1,0 +1,4 @@
+.settings { display: grid; gap: 20px; max-width: 420px; }
+.settings__field { display: grid; gap: 6px; font-size: 15px; }
+.settings__field input { height: 40px; padding: 0 12px; border: 1px solid #b7c0c7; border-radius: 6px; }
+.settings__save { justify-self: start; height: 40px; padding: 0 18px; border: 0; border-radius: 6px; background: #1d5c4b; color: #fff; }
