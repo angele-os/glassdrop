@@ -11,7 +11,10 @@ except ImportError:
     sync_playwright = None
 from browser import SOFTWARE, is_noise, launch, serve  # noqa: E402
 
-FRAMES = "window.__frames = 0; window.requestAnimationFrame = ((raf) => (f) => { window.__frames += 1; return raf.call(window, f); })(window.requestAnimationFrame);"
+# __frames: pictures drawn; __waiting: pictures asked for and not drawn yet. A page that is only slow has one waiting, a page at rest has none
+FRAMES = """window.__frames = 0; window.__waiting = new Set(); (() => { const ask = window.requestAnimationFrame, drop = window.cancelAnimationFrame;
+  window.requestAnimationFrame = (f) => { window.__frames += 1; const id = ask.call(window, (t) => { window.__waiting.delete(id); f(t); }); window.__waiting.add(id); return id; };
+  window.cancelAnimationFrame = (id) => { window.__waiting.delete(id); drop.call(window, id); }; })();"""
 POLICY = "window.__blocked = []; document.addEventListener('securitypolicyviolation', (e) => window.__blocked.push(`${e.violatedDirective} ${e.blockedURI} ${e.sample}`));"
 
 
@@ -56,12 +59,16 @@ class Browser(unittest.TestCase):
             self.context.close()
             self.context = None
 
-    def quiet(self, page, seconds=6):
-        """wait for the page to stop drawing (slow machines need more time); False if it never does"""
+    def quiet(self, page, seconds=6, rest=0.5):
+        """wait for the page to stop drawing for `rest` seconds (slow machines need more time); False if it never does.
+        A frozen page draws nothing either: at rest, no picture is waiting"""
+        calm = 0
         for _ in range(seconds * 2):
             count = page.evaluate("window.__frames")
             page.wait_for_timeout(500)
-            if page.evaluate("window.__frames") - count <= 1:
+            drawn, waiting = page.evaluate("[window.__frames, window.__waiting.size]")
+            calm = calm + 0.5 if drawn - count <= 1 and not waiting else 0
+            if calm >= rest:
                 return True
         return False
 

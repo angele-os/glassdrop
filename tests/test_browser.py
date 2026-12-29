@@ -334,7 +334,7 @@ class LivingGlass(base.Browser):
     def settle(self, page):
         """the presentation of the first seconds is over, and the glass is asleep"""
         page.wait_for_timeout(5500)
-        self.assertTrue(self.quiet(page), "nothing may be drawn at rest")
+        self.assertTrue(self.quiet(page, 15, rest=2), "nothing may be drawn at rest")         # longer than any pause of the presentation
         self.assertEqual(page.evaluate(self.AWAY), "1")
 
     def test_the_drop_leaves_and_comes_back(self):
