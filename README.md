@@ -4,7 +4,7 @@
 
 A design skill for Claude: calm, memorable web pages, with real glass, light and motion, and no library.
 
-[Version française](README.fr.md) · [Install](#install) · [What it holds](#what-it-holds) · [Safety](#safety) · [Contribute](CONTRIBUTING.md)
+[Version française](README.fr.md) · [Install](#install) · [What it holds](#what-it-holds) · [Safety](#safety) · [Feedback](#feedback) · [Contribute](CONTRIBUTING.md)
 
 > Make a page for a bakery that only opens at night. Use glassdrop.
 
@@ -64,6 +64,14 @@ To update: `claude plugin marketplace update angele-os`, then `claude plugin upd
 A skill gives instructions and scripts to an agent that works on your files. So the scripts treat every project as hostile: a page is opened without network and sees only its own folder, no link is followed, no folder is emptied unless the script made every file in it, secrets are never printed. Each attack found during the reviews is replayed by a test, on Linux, Windows and macOS. [SECURITY.md](SECURITY.md) says what is protected, and what is not.
 
 **Not checked**: Android, slower devices, screen readers, and an audit by somebody else than the authors.
+
+## Feedback
+
+Tried it? Tell me what worked and what did not, even in one line.
+
+- Opinion or question: [Discussions](https://github.com/angele-os/glassdrop/discussions)
+- Something broken, or a test on your device: [open an issue](https://github.com/angele-os/glassdrop/issues/new/choose)
+- Security flaw: [report it in private](https://github.com/angele-os/glassdrop/security/advisories/new)
 
 ## Develop
 
