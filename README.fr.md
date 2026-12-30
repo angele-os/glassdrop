@@ -4,7 +4,7 @@
 
 Un skill de design pour Claude : des pages web calmes et mémorables, avec du vrai verre, de la lumière et du mouvement, sans bibliothèque.
 
-[English version](README.md) · [Installer](#installer) · [Ce qu’il contient](#ce-quil-contient) · [Sécurité](#sécurité) · [Contribuer](CONTRIBUTING.md)
+[English version](README.md) · [Installer](#installer) · [Ce qu’il contient](#ce-quil-contient) · [Sécurité](#sécurité) · [Vos retours](#vos-retours) · [Contribuer](CONTRIBUTING.md)
 
 > Fais une page pour une boulangerie qui n’ouvre que la nuit. Utilise glassdrop.
 
@@ -64,6 +64,14 @@ Mettre à jour : `claude plugin marketplace update angele-os`, puis `claude plug
 Un skill donne des consignes et des scripts à un agent qui travaille sur tes fichiers. Les scripts traitent donc tout projet comme hostile : une page est ouverte sans réseau et ne voit que son dossier, aucun lien n’est suivi, aucun dossier n’est vidé sauf si le script a fait chaque fichier qui s’y trouve, les secrets ne sont jamais affichés. Chaque attaque trouvée pendant les relectures est rejouée par un test, sous Linux, Windows et macOS. [SECURITY.md](SECURITY.md) dit ce qui est protégé, et ce qui ne l’est pas.
 
 **Pas vérifié** : Android, les appareils lents, les lecteurs d’écran, et un audit par quelqu’un d’autre que les auteurs.
+
+## Vos retours
+
+Vous l’avez essayé ? Dites-moi ce qui marche et ce qui coince, même en une ligne.
+
+- Avis ou question : [Discussions](https://github.com/angele-os/glassdrop/discussions)
+- Un problème, ou un essai sur votre appareil : [ouvrir une issue](https://github.com/angele-os/glassdrop/issues/new/choose)
+- Faille de sécurité : [la signaler en privé](https://github.com/angele-os/glassdrop/security/advisories/new)
 
 ## Développer
 
